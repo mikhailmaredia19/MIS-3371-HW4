@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cougar Care Medical | Patient Registration</title>
+    <link rel="stylesheet" href="HW4.css">
+    <script src="HW4.js" defer></script>
+</head>
+<body>
+
+   
+    <header id="fixed-header">
+        <div class="header-logo-area">
+            <img src="logo.jpg" alt="Cougar Care Logo">
+            <div>
+                <h1>Cougar Care Medical</h1>
+                <div id="date-display"></div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div id="welcome-msg">Welcome!</div>
+            <div id="new-user-link"></div>
+        </div>
+    </header>
+
+    
+    <div id="wrapper">
+
+       
+        <div class="iframe-section">
+            <div class="iframe-section-title">&#128279; Patient Resource: Find a Doctor Near You (iFrame)</div>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d110926.09790697247!2d-95.46933145898439!3d29.76047995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1smedical+clinics+houston+tx!5e0!3m2!1sen!2sus!4v1715000000000"
+                height="280"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Medical clinics near Houston, TX">
+            </iframe>
+        </div>
+
+        <hr>
+
+       
+        <form action="thankyou.html" id="single-line-form" novalidate>
+            <div id="submit-confirmation" style="display:none;"></div>
+
+            <div class="form-section-header">Account Information</div>
+
+            <div>
+                <label>Desired User ID:</label>
+                <input type="text" id="uid" name="uid" minlength="5" maxlength="20"
+                    title="5-20 chars. Letters, numbers (no starting number), underscores, dashes. NO spaces." required>
+                <span class="error-msg" id="err-uid"></span>
+            </div>
+
+            <div>
+                <label>Email:</label>
+                <input type="email" id="email" name="email"
+                    title="Must be a valid email format: name@domain.tld" placeholder="name@domain.tld" required>
+                <span class="error-msg" id="err-email"></span>
+            </div>
+
+            <div>
+                <label>Password:</label>
+                <input type="password" id="pwd1" name="pwd1" minlength="8" maxlength="30"
+                    title="Min 8 chars. Needs 1 uppercase, 1 lowercase, and 1 number. Cannot equal User ID." required>
+                <span class="error-msg" id="err-pwd1"></span>
+            </div>
+
+            <div>
+                <label>Re-enter Password:</label>
+                <input type="password" id="pwd2" name="pwd2"
+                    title="Must exactly match the password entered above." required>
+                <span class="error-msg" id="err-pwd2"></span>
+            </div>
+
+            <div class="form-section-header">Personal Details</div>
+
+            <div>
+                <label>First Name:</label>
+                <input type="text" id="fname" name="fname" maxlength="30"
+                    title="1-30 chars. Letters, apostrophes, and dashes only." required>
+                <span class="error-msg" id="err-fname"></span>
+            </div>
+
+            <div>
+                <label>Middle Initial:</label>
+                <input type="text" id="mi" name="mi" maxlength="1" size="2" title="Optional. 1 letter only.">
+                <span class="error-msg" id="err-mi"></span>
+            </div>
+
+            <div>
+                <label>Last Name:</label>
+                <input type="text" id="lname" name="lname" maxlength="30"
+                    title="1-30 chars. Letters, apostrophes, and dashes only." required>
+                <span class="error-msg" id="err-lname"></span>
+            </div>
+
+            <div>
+                <label>Date of Birth:</label>
+                <input type="date" id="dob" name="dob"
+                    title="Must be a valid date in the past, no more than 120 years ago." required>
+                <span class="error-msg" id="err-dob"></span>
+            </div>
+
+            <div>
+                <label>Social Security:</label>
+                <input type="password" id="ssn" name="ssn" maxlength="11"
+                    title="Format: XXX-XX-XXXX" placeholder="XXX-XX-XXXX" required>
+                <span class="error-msg" id="err-ssn"></span>
+            </div>
+
+            <div class="form-section-header">Contact &amp; Address</div>
+
+            <div>
+                <label>Phone Number:</label>
+                <input type="tel" id="phone" name="phone"
+                    title="Format: 000-000-0000" placeholder="000-000-0000" required>
+                <span class="error-msg" id="err-phone"></span>
+            </div>
+
+            <div>
+                <label>Address Line 1:</label>
+                <input type="text" id="addr1" name="addr1" minlength="2" maxlength="30"
+                    title="2 to 30 characters" required>
+                <span class="error-msg" id="err-addr1"></span>
+            </div>
+
+            <div>
+                <label>Address Line 2:</label>
+                <input type="text" id="addr2" name="addr2" minlength="2" maxlength="30"
+                    title="Optional. 2 to 30 characters">
+                <span class="error-msg" id="err-addr2"></span>
+            </div>
+
+            <div>
+                <label>City:</label>
+                <input type="text" id="city" name="city" minlength="2" maxlength="30"
+                    title="2 to 30 characters" required>
+                <span class="error-msg" id="err-city"></span>
+            </div>
+
+            <div>
+                <label>State:</label>
+                <select id="state" name="state"
+                    title="Please select a state from the dropdown" required>
+                    <option value="">Loading states...</option>
+                </select>
+                <span class="error-msg" id="err-state"></span>
+            </div>
+
+            <div>
+                <label>Zip:</label>
+                <input type="text" id="zip" name="zip" maxlength="5"
+                    title="Enter 5 digit zip (e.g. 77002)" placeholder="Zip" required>
+                <span class="error-msg" id="err-zip"></span>
+            </div>
+
+            <div class="form-section-header">Medical History</div>
+
+            <div>
+                <label>Gender:</label>
+                <input type="radio" name="gender" value="M" title="Male" required> Male
+                <input type="radio" name="gender" value="F" title="Female"> Female
+                <input type="radio" name="gender" value="O" title="Other"> Other
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:center; gap:32px;">
+                <label>Vaccinated?</label>
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <input type="radio" name="vax" value="Y" title="Yes" required> <span>Y</span>
+                </span>
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <input type="radio" name="vax" value="N" title="No"> <span>N</span>
+                </span>
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <input type="radio" name="vax" value="Unsure" title="Unsure"> <span>Unsure</span>
+                </span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; align-items:center; margin-top:24px;">
+                <label style="font-weight:bold; text-align:center; margin-bottom:8px;">History (Check all that apply):</label>
+                <div class="history-options-container">
+                    <span style="display:flex; gap:16px;">
+                        <input type="checkbox" name="history" value="Asthma" title="Check if you have had Asthma"> Asthma
+                        <input type="checkbox" name="history" value="Hypertension" title="Check if you have had Hypertension"> Hypertension
+                        <input type="checkbox" name="history" value="Eczema" title="Check if you have had Eczema"> Eczema
+                    </span>
+                    <span style="display:flex; gap:16px; margin-top:8px;">
+                        <input type="checkbox" name="history" value="Diabetes 1" title="Check if you have had Diabetes Type 1"> Diabetes Type 1
+                        <input type="checkbox" name="history" value="Diabetes 2" title="Check if you have had Diabetes Type 2"> Diabetes Type 2
+                        <input type="checkbox" name="history" value="Covid-19" title="Check if you have had Covid-19"> Covid-19
+                    </span>
+                </div>
+            </div>
+
+            <div>
+                <label>Current Pain Level:</label>
+                1 <input type="range" id="pain" name="health" min="1" max="10" value="5"
+                    title="Slide to select pain level 1 to 10"> 10
+                <span style="margin-left:15px; font-weight:bold; color:#c8102e;">Value: <span id="pain-val">5</span></span>
+            </div>
+
+            <div>
+                <label>Current Symptoms:</label>
+                <textarea id="symptoms" name="symptoms" rows="3" cols="50"
+                    title="Describe your symptoms. Do not use double quotes."></textarea>
+                <span class="error-msg" id="err-symptoms"></span>
+            </div>
+
+            
+            <div id="remember-me-div">
+                <input type="checkbox" id="rememberMe" name="rememberMe" checked>
+                <label for="rememberMe" style="min-width:unset; font-weight:bold; color:#005A9C;">
+                    &#128274; Remember Me &nbsp;
+                    <span style="font-weight:normal; font-size:0.88em; color:#555;">
+                        (Saves your name as a cookie and other form data in local storage for 48 hours)
+                    </span>
+                </label>
+            </div>
+
+            <div id="global-error"
+                style="color:#c8102e; text-align:center; font-weight:bold; height:20px; margin-bottom:10px;"></div>
+
+            <div class="buttons-container" style="text-align:center; padding:20px;">
+                <input type="reset" value="CLEAR AND START OVER" class="btn">
+                <button type="button" id="reviewBtn" class="btn review-btn">REVIEW DATA</button>
+                <button type="button" id="validateBtn" class="btn" style="background-color:#28a745;">VALIDATE</button>
+                <input type="submit" id="submitBtn" value="SUBMIT" class="btn" style="display:none;">
+            </div>
+        </form>
+
+        <div id="review-area" style="display:none; margin-top:30px;">
+            <h2 style="text-align:center; color:#c8102e;">PLEASE REVIEW THIS INFORMATION</h2>
+            <table id="review-table"></table>
+        </div>
+
+        <hr>
+
+    </div>
+
+   
+    <footer id="fixed-footer">
+        <div class="foot-box">
+            <strong>Cougar Care Medical</strong><br>
+            4401 Martin Luther King Blvd, Houston, TX 77004
+        </div>
+        <div class="foot-box">
+            <button type="button" class="contact-btn">CONTACT US</button>
+        </div>
+        <div class="foot-box">
+            <a href="#">FACEBOOK</a> | <a href="#">INSTAGRAM</a>
+        </div>
+    </footer>
+
+</body>
+</html>
